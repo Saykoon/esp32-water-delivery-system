@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "author": "System doprowadzania wody 2",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot1",
+      "top": 0,
+      "left": 230.4,
+      "attrs": {
+        "label": "Poziom wody"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -100,
+      "left": 140,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": -100,
+      "left": 180,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -50,
+      "left": 125,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": -50,
+      "left": 165,
+      "attrs": {
+        "value": "220"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX0",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX0",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "pot1:GND",
+      "esp:GND.1",
+      "black",
+      ["h0"]
+    ],
+    [
+      "pot1:VCC",
+      "esp:VIN",
+      "red",
+      ["h0"]
+    ],
+    [
+      "pot1:SIG",
+      "esp:D34",
+      "green",
+      ["v0"]
+    ],
+    [
+      "esp:D25",
+      "r1:1",
+      "red",
+      ["v0"]
+    ],
+    [
+      "r1:2",
+      "led1:A",
+      "red",
+      ["v0"]
+    ],
+    [
+      "led1:C",
+      "esp:GND.2",
+      "black",
+      ["v0"]
+    ],
+    [
+      "esp:D26",
+      "r2:1",
+      "green",
+      ["v0"]
+    ],
+    [
+      "r2:2",
+      "led2:A",
+      "green",
+      ["v0"]
+    ],
+    [
+      "led2:C",
+      "esp:GND.2",
+      "black",
+      ["v0"]
+    ]
+  ],
+  "dependencies": {}
+}

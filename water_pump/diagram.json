@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "author": "System doprowadzania wody 2",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay1",
+      "top": -96,
+      "left": 230.4,
+      "attrs": {
+        "label": "Pompa"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -70.8,
+      "left": 134.2,
+      "attrs": {
+        "color": "blue",
+        "label": "PUMP"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -10.55,
+      "left": 124.8,
+      "attrs": {
+        "value": "220"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX0",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX0",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "esp:GND.1",
+      "relay1:GND",
+      "black",
+      ["h0"]
+    ],
+    [
+      "esp:VIN",
+      "relay1:VCC",
+      "red",
+      ["h0"]
+    ],
+    [
+      "esp:D27",
+      "relay1:IN",
+      "green",
+      ["v0"]
+    ],
+    [
+      "led1:C",
+      "esp:GND.2",
+      "black",
+      ["v0"]
+    ],
+    [
+      "esp:D25",
+      "r1:1",
+      "blue",
+      ["v0"]
+    ],
+    [
+      "r1:2",
+      "led1:A",
+      "blue",
+      ["v0"]
+    ]
+  ],
+  "dependencies": {}
+}

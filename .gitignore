@@ -1,0 +1,15 @@
+# Dokumenty binarne
+*.docx
+*.pdf
+
+# Niezwiązany projekt Python/ML
+TUM/
+TUM.csv
+
+# Niepotrzebne pliki projektu
+test_led/
+SPRAWOZDANIE.md
+
+# System
+.DS_Store
+Thumbs.db
